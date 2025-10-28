@@ -1,25 +1,60 @@
-import { useSelector, useDispatch } from 'react-redux'
-import { increment, decrement, addToNum } from './store/modules/counterStore'
+import { useState } from 'react'
+import UserListExample from './UserListExample'
+import ReduxCartExample from './ReduxCartExample'
 
 function App() {
-  // 使用 useSelector 获取 store 中的数据
-  const { count } = useSelector(state => state.counter)
-  
-  // 使用 useDispatch 获取 dispatch 方法
-  const dispatch = useDispatch()
+  // 切换显示的页面
+  const [page, setPage] = useState('cart')  // 'cart' | 'userlist'
 
   return (
     <div>
-      <h1>React Redux Counter</h1>
-      <div>
-        <button onClick={() => dispatch(decrement())}>-</button>
-        <span style={{ margin: '0 20px', fontSize: '24px' }}>{count}</span>
-        <button onClick={() => dispatch(increment())}>+</button>
-      </div>
-      <div style={{ marginTop: '20px' }}>
-        <button onClick={() => dispatch(addToNum(10))}>设置为 10</button>
-        <button onClick={() => dispatch(addToNum(20))}>设置为 20</button>
-      </div>
+      {/* 导航栏 */}
+      <nav style={{ 
+        padding: '20px', 
+        backgroundColor: '#282c34', 
+        marginBottom: '20px',
+        display: 'flex',
+        gap: '10px',
+        flexWrap: 'wrap'
+      }}>
+        <button
+          onClick={() => setPage('cart')}
+          style={{
+            padding: '10px 20px',
+            backgroundColor: page === 'cart' ? '#61dafb' : '#444',
+            color: page === 'cart' ? '#000' : '#fff',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontWeight: page === 'cart' ? 'bold' : 'normal',
+            fontSize: '16px'
+          }}
+        >
+          🛒 Redux 购物车演示（多组件通信）
+        </button>
+        <button
+          onClick={() => setPage('userlist')}
+          style={{
+            padding: '10px 20px',
+            backgroundColor: page === 'userlist' ? '#61dafb' : '#444',
+            color: page === 'userlist' ? '#000' : '#fff',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontWeight: page === 'userlist' ? 'bold' : 'normal',
+            fontSize: '16px'
+          }}
+        >
+          📋 不用 Redux 的异步示例
+        </button>
+      </nav>
+
+      {/* 根据选择显示不同的页面 */}
+      {page === 'cart' ? (
+        <ReduxCartExample />
+      ) : (
+        <UserListExample />
+      )}
     </div>
   );
 }
